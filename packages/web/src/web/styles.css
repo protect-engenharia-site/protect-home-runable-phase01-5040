@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --color-pe-bg: #f8fafc;
+  --color-pe-fg: #111827;
+  --color-pe-navy: #061827;
+  --color-pe-navy-soft: #0c2438;
+  --color-pe-blue: #0b72b9;
+  --color-pe-surface: #eaf0f6;
+  --color-pe-muted: #eef2f6;
+  --color-pe-muted-fg: #64748b;
+  --color-pe-border: #d8e0ea;
+  --color-pe-gold: #c9a86a;
+
+  --font-display: "Archivo", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-pe-border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-pe-bg);
+    color: var(--color-pe-fg);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-pe-blue) 22%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pe-blue);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Utilities ---------- */
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@utility display-tight {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+
+/* ---------- Load orchestration (single staggered reveal) ---------- */
+
+@keyframes pe-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pe-reveal-panel {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes pe-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pe-rise {
+  animation: pe-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pe-panel {
+  animation: pe-reveal-panel 900ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.pe-rotating-line {
+  animation: pe-line-in 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pe-rise,
+  .pe-panel,
+  .pe-rotating-line {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
